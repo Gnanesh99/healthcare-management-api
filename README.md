@@ -119,3 +119,81 @@ The API will be available at:
 `http://127.0.0.1:8000/`
 
 ## API Endpoints
+
+All endpoints except registration and login require JWT authentication.
+
+### Authentication
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/auth/register/` | Register a new user |
+| POST | `/api/auth/login/` | Obtain JWT access and refresh tokens |
+| POST | `/api/auth/refresh/` | Refresh access token |
+
+### Patients
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/patients/` | Create a patient |
+| GET | `/api/patients/` | List patients |
+| GET | `/api/patients/<id>/` | Retrieve a patient |
+| PUT | `/api/patients/<id>/` | Update a patient |
+| DELETE | `/api/patients/<id>/` | Delete a patient |
+
+### Doctors
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/doctors/` | Create a doctor |
+| GET | `/api/doctors/` | List doctors |
+| GET | `/api/doctors/<id>/` | Retrieve a doctor |
+| PUT | `/api/doctors/<id>/` | Update a doctor |
+| DELETE | `/api/doctors/<id>/` | Delete a doctor |
+
+### Patient-Doctor Mappings
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/mappings/` | Assign a doctor to a patient |
+| GET | `/api/mappings/` | List all mappings |
+| GET | `/api/mappings/<patient_id>/` | Get doctors assigned to a patient |
+| DELETE | `/api/mappings/<id>/` | Delete a mapping |
+
+## Authentication
+
+The API uses JWT authentication.
+
+1. Register using `/api/auth/register/`.
+2. Login using `/api/auth/login/`.
+3. Copy the access token from the response.
+4. Include it in the Authorization header for protected requests.
+
+```text
+Authorization: Bearer <access_token>
+```
+
+## Security
+
+- Passwords are securely hashed using Django's authentication system.
+- JWT authentication protects API endpoints.
+- Users can only access their own patient, doctor, and mapping records.
+- Patient and doctor ownership is assigned automatically from the authenticated user.
+- Cross-user patient-doctor assignments are rejected.
+- Sensitive configuration values are stored in environment variables.
+
+## Testing
+
+The APIs can be tested using Postman or any REST API client.
+
+Test the following:
+
+- User registration and login.
+- Patient and doctor CRUD operations.
+- Patient-doctor assignment and retrieval.
+- Duplicate record prevention.
+- Unauthorized access rejection.
+- User-level data isolation.
+
+## License
+
+This project was developed as a healthcare management backend application.
